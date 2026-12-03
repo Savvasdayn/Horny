@@ -11,13 +11,14 @@
     
     <style>
         :root {
-            --bg-color: #f8fafc;
-            --dark-bg: #0f172a;
-            --accent: #f97316;
-            --accent-hover: #ea580c;
+            --bg-color: #f0fdf4; /* Очень светлый мятный фон */
+            --dark-bg: #0f172a; /* Темно-синий графит */
+            --accent: #0ea5e9; /* Небесно-голубой акцент */
+            --accent-hover: #0284c7;
             --text-main: #1e293b;
             --text-muted: #64748b;
             --card-bg: #ffffff;
+            --icon-bg: #e0f2fe; /* Светло-голубой фон для иконок */
         }
 
         * { 
@@ -76,15 +77,15 @@
             overflow: hidden;
         }
 
-        /* Декоративный круг на фоне */
+        /* Декоративное свечение на фоне */
         .hero::before {
             content: '';
             position: absolute;
             right: -10%;
             top: -20%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
             border-radius: 50%;
         }
 
@@ -118,14 +119,14 @@
             font-weight: 600;
             font-size: 16px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
             position: relative;
             z-index: 1;
         }
         .btn:hover {
             background: var(--accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
         }
 
         /* --- УСЛУГИ --- */
@@ -154,16 +155,26 @@
             border-color: var(--accent);
         }
 
+        /* Стили для SVG-иконок */
         .card .icon { 
-            font-size: 40px; 
-            margin-bottom: 16px;
-            background: #fff7ed;
-            width: 70px;
-            height: 70px;
+            width: 64px;
+            height: 64px;
+            background: var(--icon-bg);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .card .icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--accent); /* Цвет иконки */
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .card h3 { 
@@ -176,7 +187,7 @@
         .card p { 
             color: var(--text-muted); 
             font-size: 15px; 
-            flex-grow: 1; /* Растягивает параграф, чтобы цены были внизу */
+            flex-grow: 1;
             margin-bottom: 20px;
         }
 
@@ -226,26 +237,53 @@
     </section>
 
     <section class="services" id="services">
+        <!-- Карточка 1: Диагностика (Иконка гаечного ключа) -->
         <div class="card">
-            <div class="icon">🔧</div>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+            </div>
             <h3>Диагностика</h3>
             <p>Компьютерная проверка всех систем автомобиля.</p>
             <div class="price">от 1 500 ₽</div>
         </div>
+
+        <!-- Карточка 2: Замена масла (Иконка капли) -->
         <div class="card">
-            <div class="icon">🛢️</div>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+            </div>
             <h3>Замена масла</h3>
             <p>Масло и фильтр подберём под ваш двигатель.</p>
             <div class="price">от 900 ₽</div>
         </div>
+
+        <!-- Карточка 3: Шиномонтаж (Иконка колеса) -->
         <div class="card">
-            <div class="icon">🛞</div>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path>
+                </svg>
+            </div>
             <h3>Шиномонтаж</h3>
             <p>Сезонная смена шин и балансировка колёс.</p>
             <div class="price">от 2 000 ₽</div>
         </div>
+
+        <!-- Карточка 4: Ремонт ходовой (Иконка авто) -->
         <div class="card">
-            <div class="icon">🚗</div>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
+                    <circle cx="7" cy="17" r="2"></circle>
+                    <circle cx="17" cy="17" r="2"></circle>
+                </svg>
+            </div>
             <h3>Ремонт ходовой</h3>
             <p>Подвеска, тормоза, рулевое управление.</p>
             <div class="price">от 3 000 ₽</div>
